@@ -5,7 +5,7 @@ import calculator
 
 if st.session_state.abrir_calc:
     calculator.ejecutar()
-    cerrar()
+    rerun()
 
 
 else:
