@@ -23,3 +23,5 @@ def ejecutar():
     if st.button("Calcular"):
         res = calculo(num1, op, num2)
         st.success(f"Resultado: {res}")
+
+ejecutar()
