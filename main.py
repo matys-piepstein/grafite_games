@@ -6,7 +6,7 @@ st.title("Bienvenidos a grafite games")
 
 def cerrar():
     if st.button("Cerrar"):
-        st.sesion_state.abrircalc = False
+        st.sesion_state.abrir_calc = False
 
 if "abrir_calc" not in st.session_state:
     st.session_state.abrir_calc = False
