@@ -4,6 +4,9 @@ import calculator
 
 st.title("Bienvenidos a grafite games")
 
+if "abrir_calc" not in st.session_state:
+    st.session_state.abrir_calc = False
+
 parte = st.radio(
     "donde jugar",
     ["descargar","online"]
