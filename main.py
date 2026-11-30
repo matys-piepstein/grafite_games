@@ -28,4 +28,4 @@ else:
     if parte == "online" :
         if st.button("calculadora"):
             st.session_state.abrir_calc = True
-            st.rerun()
+
