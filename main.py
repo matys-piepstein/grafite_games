@@ -14,4 +14,4 @@ if parte == "online" :
         st.session_state.abrir_calc = True
 
     if st.session_state.abrir_calc:
-        Calculator.ejecutar()
+        calculator.ejecutar()
