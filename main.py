@@ -1,6 +1,6 @@
 import streamlit as st
 import random
-import Calculator
+import calculator
 
 st.title("Bienvenidos a grafite games")
 
