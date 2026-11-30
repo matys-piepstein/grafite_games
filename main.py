@@ -1,5 +1,6 @@
 import streamlit as st
 import random
+import Calculator
 
 st.title("Bienvenidos a grafite games")
 
@@ -10,6 +11,7 @@ parte = st.radio(
 
 if parte == "online" :
     if st.button("calculadora"):
-        st.switch_page("Calculator.py")
+        st.session_state.abrir_calc = True
 
-
+    if st.session_state.abrir_calc:
+        Calculator.ejecutar()
