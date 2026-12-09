@@ -25,11 +25,13 @@ else:
 
     parte = st.radio(
         "donde jugar",
-        ["online","ofline"]
+        ["online","offline"]
     )
 
-    if parte == "online" :
-        if st.button("calculadora"):
-            st.session_state.abrir_calc = True
-            st.rerun()
+    with st.container(border=True):
+        st.image("images/img.png", use_container_width=True)
+        if parte == "online" :
+            if st.button("calculadora", use_container_width=True):
+                st.session_state.abrir_calc = True
+                st.rerun()
 
