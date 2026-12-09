@@ -2,7 +2,10 @@ import streamlit as st
 import random
 import calculator
 
-st.session_state.abrir_calc = False
+def cerrar():
+    if st.button("Cerrar"):
+        st.session_state.abrir_calc = False
+        st.rerun()
 
 if st.session_state.abrir_calc:
     calculator.ejecutar()
@@ -22,7 +25,7 @@ else:
 
     parte = st.radio(
         "donde jugar",
-        ["descargar","online"]
+        ["online","ofline"]
     )
 
     if parte == "online" :
