@@ -12,7 +12,7 @@ def calculo(num1, op, num2):
             return "Error: No se puede dividir entre cero"
         return num1 / num2
     elif op == "^":
-        return num1 ^ num2
+        return num1 ** num2
 
 def ejecutar():
     st.header("Calculadora")
