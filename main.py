@@ -2,14 +2,14 @@ import streamlit as st
 import random
 import calculator
 
-def cerrar():
+if "abrir_calc" not in st.session_state:
+    st.session_state.abrir_calc = False
+
+if st.session_state.abrir_calc:
     if st.button("Cerrar"):
         st.session_state.abrir_calc = False
         st.rerun()
-
-if st.session_state.abrir_calc:
     calculator.ejecutar()
-    st.rerun()
 
 
 else:
@@ -31,4 +31,5 @@ else:
     if parte == "online" :
         if st.button("calculadora"):
             st.session_state.abrir_calc = True
+            st.rerun()
 
