@@ -20,9 +20,6 @@ else:
             st.session_state.abrir_calc = False
             st.rerun()
 
-    if "abrir_calc" not in st.session_state:
-        st.session_state.abrir_calc = False
-
     parte = st.radio(
         "donde jugar",
         ["online","offline"]
@@ -39,8 +36,7 @@ else:
                 st.rerun()
 
         with col2:
-
+            pass
 
         with col3:
-
-
+            pass
