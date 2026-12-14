@@ -28,10 +28,11 @@ else:
         ["online","offline"]
     )
 
-    with st.container(border=True):
-        st.image("images/img.png", use_container_width=True)
-        if parte == "online" :
-            if st.button("calculadora", use_container_width=True):
-                st.session_state.abrir_calc = True
-                st.rerun()
+    if parte == "online" :
+        with st.container(border=True):
+            st.image("images/img.png", use_container_width=True)
+        if st.button("calculadora", use_container_width=True):
+            st.session_state.abrir_calc = True
+            st.rerun()
+
 
