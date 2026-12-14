@@ -29,10 +29,18 @@ else:
     )
 
     if parte == "online" :
-        with st.container(border=True):
-            st.image("images/img.png", use_container_width=True)
-        if st.button("calculadora", use_container_width=True):
-            st.session_state.abrir_calc = True
-            st.rerun()
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            with st.container(border=True):
+                st.image("images/img.png", use_container_width=True)
+            if st.button("calculadora", use_container_width=True):
+                st.session_state.abrir_calc = True
+                st.rerun()
+
+        with col2:
+
+
+        with col3:
 
 
