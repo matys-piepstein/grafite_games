@@ -1,15 +1,25 @@
 import streamlit as st
 import random
 import calculator
+import ahorcado
 
 if "abrir_calc" not in st.session_state:
     st.session_state.abrir_calc = False
+
+if "abrir_aho" not in st.session_state:
+    st.session_state.abrir_aho = False
 
 if st.session_state.abrir_calc:
     if st.button("Cerrar"):
         st.session_state.abrir_calc = False
         st.rerun()
     calculator.ejecutar()
+
+if st.session_state.abrir_aho:
+    if st.button("Cerrar"):
+        st.session_state.abrir_aho = False
+        st.rerun()
+    ahorcado.inicio()
 
 
 else:
@@ -21,7 +31,7 @@ else:
             st.rerun()
 
     parte = st.radio(
-        "donde jugar",
+        "Donde jugar:",
         ["online","offline"]
     )
 
@@ -36,7 +46,11 @@ else:
                 st.rerun()
 
         with col2:
-            pass
+            with st.container(border=True):
+                st.image("images/de.jpg", use_container_width=True)
+            if st.button("ahorcado", use_container_width=True):
+                st.session_state.abrir_aho = True
+                st.rerun()
 
         with col3:
             pass
