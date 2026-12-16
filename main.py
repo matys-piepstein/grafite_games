@@ -9,6 +9,11 @@ if "abrir_calc" not in st.session_state:
 if "abrir_aho" not in st.session_state:
     st.session_state.abrir_aho = False
 
+if "abrir_gm" not in st.session_state:
+    st.session_state.abrir_gm = False
+
+
+
 if st.session_state.abrir_calc:
     if st.button("Cerrar"):
         st.session_state.abrir_calc = False
@@ -53,4 +58,20 @@ else:
                 st.rerun()
 
         with col3:
+            pass
+
+    elif parte == "offline":
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            with st.container(border=True):
+                st.image("images/hh.png", use_container_width=True)
+            if st.button("Stellar Reaction", use_container_width=True):
+
+
+
+        with col2:
+            pass
+
+        with col3
             pass
