@@ -1,6 +1,6 @@
-def inicio()
-    import random
+import random
 
+def inicio()
     nombre = input("¿Cómo te llamas? ")
     print("¡Buena suerte!", nombre)
 
