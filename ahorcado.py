@@ -37,6 +37,7 @@ def inicio():
             st.write("¡Ganaste!")
             st.write("La palabra es:", palabra)
             st.write("Nueva partida")
+            del st.session_state.palabra
             inicio()
             return
 
@@ -66,6 +67,7 @@ def inicio():
                 st.write("Perdiste")
                 st.write("La palabra era:", palabra)
                 st.write("nueva partida")
+                del st.session_state.palabra
                 inicio()
         else:
             st.rerun()
