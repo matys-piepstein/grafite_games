@@ -5,7 +5,7 @@ def inicio():
     palabras = [
         'arcoiris', 'computadora', 'ciencia', 'programacion',
         'python', 'matematicas', 'jugador', 'condicion',
-        'reverso', 'agua', 'tablero', 'genios'
+        'reverso', 'agua', 'tablero', 'genios','camion','casa','perro'
     ]
 
     if "palabra" not in st.session_state:
@@ -36,6 +36,8 @@ def inicio():
         if fallos == 0:
             st.write("¡Ganaste!")
             st.write("La palabra es:", palabra)
+            st.write("Nueva partida")
+            inicio()
             return
 
         with st.form("turno", clear_on_submit=True):
@@ -63,5 +65,7 @@ def inicio():
             if st.session_state.intentos == 0:
                 st.write("Perdiste")
                 st.write("La palabra era:", palabra)
+                st.write("nueva partida")
+                inicio()
         else:
             st.rerun()
