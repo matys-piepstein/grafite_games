@@ -72,5 +72,5 @@ else:
         with col2:
             pass
 
-        with col3
+        with col3:
             pass
