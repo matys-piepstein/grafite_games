@@ -67,8 +67,7 @@ else:
             with st.container(border=True):
                 st.image("images/hh.png", use_container_width=True)
             if st.button("Stellar Reaction", use_container_width=True):
-
-
+                pass
 
         with col2:
             pass
