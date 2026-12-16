@@ -2,10 +2,6 @@ import random
 import streamlit as st
 
 def inicio():
-    nombre = st.text_input("¿Cómo te llamas? ")
-    if nombre:
-        st.write("¡Buena suerte!", nombre)
-
     palabras = [
         'arcoiris', 'computadora', 'ciencia', 'programacion',
         'python', 'matematicas', 'jugador', 'condicion',
@@ -15,7 +11,7 @@ def inicio():
     if "palabra" not in st.session_state:
         st.session_state.palabra = random.choice(palabras)
         st.session_state.letras_usadas = ''
-        st.session_state.intentos = 12
+        st.session_state.intentos = 15
 
     palabra = st.session_state.palabra
     letras_usadas = st.session_state.letras_usadas
