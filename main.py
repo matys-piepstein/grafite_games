@@ -15,7 +15,7 @@ if st.session_state.abrir_calc:
         st.rerun()
     calculator.ejecutar()
 
-if st.session_state.abrir_aho:
+elif st.session_state.abrir_aho:
     if st.button("Cerrar"):
         st.session_state.abrir_aho = False
         st.rerun()

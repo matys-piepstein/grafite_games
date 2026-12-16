@@ -35,7 +35,6 @@ def inicio():
 
         if fallos == 0:
             st.write("¡Ganaste!")
-            st.write("La palabra es:", palabra)
             st.write("Nueva partida")
             del st.session_state.palabra
             inicio()
