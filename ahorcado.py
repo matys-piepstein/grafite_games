@@ -9,7 +9,7 @@ def inicio():
         'algoritmo', 'variable', 'codigo', 'pantalla', 'teclado', 'robot', 'galaxia',
         'planeta', 'estrella', 'laboratorio', 'experimento', 'geometria', 'logica', 'estrategia',
          'partida', 'nivel', 'bosque', 'oceano', 'nube', 'tormenta', 'puente', 'ciudad', 'jardin',
-          'gato', 'pajaro', 'brujula', 'motor', 'energia', 'espejo', 'mapa'
+          'gato', 'pajaro', 'brujula', 'motor', 'energia', 'espejo', 'mapa','pajero'
     ]
 
     if "palabra" not in st.session_state:
