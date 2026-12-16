@@ -5,7 +5,11 @@ def inicio():
     palabras = [
         'arcoiris', 'computadora', 'ciencia', 'programacion',
         'python', 'matematicas', 'jugador', 'condicion',
-        'reverso', 'agua', 'tablero', 'genios','camion','casa','perro'
+        'reverso', 'agua', 'tablero', 'genios','camion','casa','perro','universo',
+        'algoritmo', 'variable', 'codigo', 'pantalla', 'teclado', 'robot', 'galaxia',
+        'planeta', 'estrella', 'laboratorio', 'experimento', 'geometria', 'logica', 'estrategia',
+         'partida', 'nivel', 'bosque', 'oceano', 'nube', 'tormenta', 'puente', 'ciudad', 'jardin',
+          'gato', 'pajaro', 'brujula', 'motor', 'energia', 'espejo', 'mapa'
     ]
 
     if "palabra" not in st.session_state:
