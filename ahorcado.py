@@ -1,8 +1,10 @@
 import random
+import streamlit as st
 
-def inicio()
-    nombre = input("¿Cómo te llamas? ")
-    print("¡Buena suerte!", nombre)
+def inicio():
+    nombre = st.text_input("¿Cómo te llamas? ")
+    if nombre:
+        st.write("¡Buena suerte!", nombre)
 
     palabras = [
         'arcoiris', 'computadora', 'ciencia', 'programacion',
@@ -10,48 +12,60 @@ def inicio()
         'reverso', 'agua', 'tablero', 'genios'
     ]
 
-    palabra = random.choice(palabras)
+    if "palabra" not in st.session_state:
+        st.session_state.palabra = random.choice(palabras)
+        st.session_state.letras_usadas = ''
+        st.session_state.intentos = 12
 
-    print("\nAdivina las letras")
+    palabra = st.session_state.palabra
+    letras_usadas = st.session_state.letras_usadas
+    intentos = st.session_state.intentos
 
-    letras_usadas = ''
-    intentos = 12
+    st.write("\nAdivina las letras")
 
-    while intentos > 0:
+    if intentos > 0:
 
         fallos = 0
+        linea = ""
 
         for letra in palabra:
             if letra in letras_usadas:
-                print(letra, end=" ")
+                linea += letra + " "
             else:
-                print("_", end=" ")
+                linea += "_ "
                 fallos += 1
 
-        print()
+        st.write(linea)
 
         if fallos == 0:
-            print("¡Ganaste!")
-            print("La palabra es:", palabra)
-            break
+            st.write("¡Ganaste!")
+            st.write("La palabra es:", palabra)
+            return
 
-        intento = input("Adivina una letra: ").lower()
+        with st.form("turno", clear_on_submit=True):
+            intento = st.text_input("Adivina una letra: ").lower()
+            enviar = st.form_submit_button("Probar")
+
+        if not enviar:
+            return
 
         if len(intento) != 1:
-            print("Por favor, introduce una sola letra.")
-            continue
+            st.write("Por favor, introduce una sola letra.")
+            return
 
         if intento in letras_usadas:
-            print("Ya habías probado esa letra.")
-            continue
+            st.write("Ya habías probado esa letra.")
+            return
 
-        letras_usadas += intento
+        st.session_state.letras_usadas += intento
 
         if intento not in palabra:
-            intentos -= 1
-            print("Incorrecto")
-            print("Tienes", intentos, "intentos más")
+            st.session_state.intentos -= 1
+            st.write("Incorrecto")
+            st.write("Tienes", st.session_state.intentos, "intentos más")
 
-            if intentos == 0:
-                print("Perdiste")
-                print("La palabra era:", palabra)
+            if st.session_state.intentos == 0:
+                st.write("Perdiste")
+                st.write("La palabra era:", palabra)
+        else:
+            st.rerun()
